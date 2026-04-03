@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About UniCare</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="static/images/unicare-logo.png" alt="UniCare Logo">
+                <div>
+                    <h1>UniCare</h1>
+                    <p class="tagline">Report, Resolve and Relax</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="nav-user">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html" class="btn btn-primary">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div id="flash-messages" class="flash-messages"></div>
+
+    <!-- About Content -->
+    <div class="container">
+        <div class="card">
+            <h2 class="text-center" style="margin-bottom: 2rem;">About UniCare</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">What is UniCare?</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                    <strong>UniCare</strong> is a comprehensive web-based University Complaint Management System designed to streamline communication between students and university administration. Our platform ensures that every student's voice is heard and every concern is addressed promptly and professionally.
+                </p>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">Our Mission</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                    To create a transparent, efficient, and accessible platform where students can report issues, track their resolution progress, and receive timely responses from university administrators. We believe that effective complaint management leads to a better campus environment for everyone.
+                </p>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">🎯 Key Objectives</h3>
+                <ul style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark); margin-left: 2rem;">
+                    <li>Provide students with a structured platform to submit complaints</li>
+                    <li>Enable administrators to efficiently monitor and resolve complaints</li>
+                    <li>Maintain a complete history of all complaints and their resolutions</li>
+                    <li>Ensure transparency and accountability in the complaint resolution process</li>
+                    <li>Implement secure login and password recovery systems</li>
+                    <li>Support role-based access control (Student/Admin)</li>
+                </ul>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">✨ System Features</h3>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Secure Authentication</h3>
+                        <p>Role-based login system with encrypted passwords and security questions for password recovery</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-file-medical"></i>
+                        <h3>Easy Complaint Submission</h3>
+                        <p>Submit complaints with categories, priorities, descriptions, and optional file attachments</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Real-Time Tracking</h3>
+                        <p>Track complaint status from submission to resolution with live updates</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tools"></i>
+                        <h3>Admin Management</h3>
+                        <p>Powerful admin dashboard to review, respond to, and resolve complaints efficiently</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-history"></i>
+                        <h3>Complete History</h3>
+                        <p>Access full complaint history with detailed logs and responses</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive Design</h3>
+                        <p>Access from any device - desktop, tablet, or mobile phone</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">📋 Complaint Categories</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">Security</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-flask" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">Lab Facilities</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">Teachers</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-building" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">Faculty</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-user-tie" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">Administration</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-bus" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">Transport</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">🔒 Security & Privacy</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                    We take security seriously. All passwords are encrypted, and we use secure authentication systems to protect user data. Your complaints are treated with complete confidentiality, and only authorized administrators have access to manage them.
+                </p>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">🚀 Technology Stack</h3>
+                <div style="background: var(--light-color); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                        <strong>Frontend:</strong> HTML5, CSS3, JavaScript<br>
+                        <strong>Backend:</strong> RESTful Table API<br>
+                        <strong>Database:</strong> Structured data tables<br>
+                        <strong>Authentication:</strong> Client-side password hashing with security questions<br>
+                        <strong>Design:</strong> Responsive, mobile-first approach
+                    </p>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin-top: 2rem;">💡 Benefits</h3>
+                <ul style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark); margin-left: 2rem;">
+                    <li><strong>For Students:</strong> Easy complaint submission, transparent tracking, faster resolution</li>
+                    <li><strong>For Administrators:</strong> Centralized complaint management, efficient workflow, better communication</li>
+                    <li><strong>For University:</strong> Improved student satisfaction, accountability, digital record-keeping</li>
+                </ul>
+
+                <div class="text-center" style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+                    <h3 style="color: white;">Ready to Get Started?</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Join UniCare today and make your voice heard!</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="student-register.html" class="btn btn-secondary" style="background: white; color: #667eea;">Register as Student</a>
+                        <a href="admin-register.html" class="btn btn-outline" style="border-color: white; color: white;">Register as Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 UniCare - University Complaint Management System</p>
+        <p>Developed by Zain | <a href="contact.html">Contact Us</a></p>
+    </footer>
+
+    <script src="static/js/auth.js"></script>
+</body>
+</html>

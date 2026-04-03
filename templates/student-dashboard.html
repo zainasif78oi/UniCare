@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - UniCare</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="static/images/unicare-logo.png" alt="UniCare Logo">
+                <div>
+                    <h1>UniCare</h1>
+                    <p class="tagline">Report, Resolve and Relax</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="nav-user">
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                    <li><a href="submit-complaint.html" class="btn btn-secondary">Submit Complaint</a></li>
+                    <li><a href="#" onclick="logout()" class="btn btn-danger">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div id="flash-messages" class="flash-messages"></div>
+
+    <!-- Dashboard Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="card">
+            <h2>Welcome, <span id="userName">Student</span>!</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+                Track and manage all your complaints in one place
+            </p>
+            <a href="submit-complaint.html" class="btn btn-secondary">
+                <i class="fas fa-plus-circle"></i> Submit New Complaint
+            </a>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalComplaints">0</h3>
+                <p>Total Complaints</p>
+            </div>
+            <div class="stat-card pending">
+                <h3 id="pendingComplaints">0</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card resolved">
+                <h3 id="resolvedComplaints">0</h3>
+                <p>Resolved</p>
+            </div>
+            <div class="stat-card rejected">
+                <h3 id="rejectedComplaints">0</h3>
+                <p>Rejected</p>
+            </div>
+        </div>
+
+        <!-- Complaints Table -->
+        <div class="card">
+            <div class="flex justify-between align-center" style="margin-bottom: 1.5rem;">
+                <h2>My Complaints</h2>
+                <button onclick="loadComplaints()" class="btn btn-outline">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <div id="complaintsContainer">
+                <p class="text-center" style="color: var(--text-light); padding: 2rem;">
+                    <i class="fas fa-spinner fa-spin"></i> Loading complaints...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complaint Details</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 UniCare - University Complaint Management System</p>
+        <p>Developed by Zain | <a href="contact.html">Contact Us</a></p>
+    </footer>
+
+    <script src="static/js/auth.js"></script>
+    <script>
+        // Protect page - only students
+        if (!protectPage('student')) {
+            // Will redirect if not logged in or not a student
+        }
+
+        let currentUser = null;
+
+        async function loadComplaints() {
+            currentUser = getCurrentUser();
+            
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Set user name
+            document.getElementById('userName').textContent = currentUser.name;
+
+            try {
+                // Get user's complaints
+                const complaints = await getComplaintsByUserId(currentUser.id);
+                
+                // Update statistics
+                document.getElementById('totalComplaints').textContent = complaints.length;
+                document.getElementById('pendingComplaints').textContent = 
+                    complaints.filter(c => c.status === 'Pending').length;
+                document.getElementById('resolvedComplaints').textContent = 
+                    complaints.filter(c => c.status === 'Resolved').length;
+                document.getElementById('rejectedComplaints').textContent = 
+                    complaints.filter(c => c.status === 'Rejected').length;
+
+                // Display complaints
+                displayComplaints(complaints);
+
+            } catch (error) {
+                console.error('Error loading complaints:', error);
+                showFlash('Error loading complaints', 'error');
+            }
+        }
+
+        function displayComplaints(complaints) {
+            const container = document.getElementById('complaintsContainer');
+            
+            if (complaints.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center" style="padding: 3rem;">
+                        <i class="fas fa-inbox" style="font-size: 4rem; color: var(--border-color);"></i>
+                        <h3 style="color: var(--text-light); margin-top: 1rem;">No Complaints Yet</h3>
+                        <p style="color: var(--text-light);">Submit your first complaint to get started</p>
+                        <a href="submit-complaint.html" class="btn btn-primary" style="margin-top: 1rem;">
+                            <i class="fas fa-plus-circle"></i> Submit Complaint
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Category</th>
+                                <th>Title</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            complaints.forEach(complaint => {
+                html += `
+                    <tr>
+                        <td><strong>${complaint.id}</strong></td>
+                        <td><i class="fas fa-tag"></i> ${complaint.category}</td>
+                        <td>${complaint.title}</td>
+                        <td><span class="priority-${complaint.priority.toLowerCase()}">${complaint.priority}</span></td>
+                        <td><span class="status-badge status-${complaint.status.toLowerCase()}">${complaint.status}</span></td>
+                        <td>${formatDate(complaint.date_created)}</td>
+                        <td>
+                            <button onclick="viewComplaint('${complaint.gs_record_id}')" class="btn btn-primary" style="padding: 0.5rem 1rem;">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        async function viewComplaint(recordId) {
+            try {
+                const complaint = await getComplaintById(recordId);
+                
+                if (!complaint) {
+                    showFlash('Complaint not found', 'error');
+                    return;
+                }
+
+                const modal = document.getElementById('detailModal');
+                const content = document.getElementById('modalContent');
+
+                let html = `
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Complaint ID:</strong> ${complaint.id}
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Category:</strong> <span style="color: var(--primary-color);">${complaint.category}</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Title:</strong> ${complaint.title}
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Description:</strong>
+                        <p style="background: var(--light-color); padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+                            ${complaint.description}
+                        </p>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Priority:</strong> <span class="priority-${complaint.priority.toLowerCase()}">${complaint.priority}</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Status:</strong> <span class="status-badge status-${complaint.status.toLowerCase()}">${complaint.status}</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Date Created:</strong> ${formatDate(complaint.date_created)}
+                    </div>
+                `;
+
+                if (complaint.file_name) {
+                    html += `
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Attached File:</strong> <i class="fas fa-paperclip"></i> ${complaint.file_name}
+                        </div>
+                    `;
+                }
+
+                if (complaint.admin_response) {
+                    html += `
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Admin Response:</strong>
+                            <p style="background: #d1fae5; padding: 1rem; border-radius: 8px; margin-top: 0.5rem; color: #065f46;">
+                                ${complaint.admin_response}
+                            </p>
+                        </div>
+                    `;
+                }
+
+                if (complaint.rejection_reason) {
+                    html += `
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Rejection Reason:</strong>
+                            <p style="background: #fee2e2; padding: 1rem; border-radius: 8px; margin-top: 0.5rem; color: #991b1b;">
+                                ${complaint.rejection_reason}
+                            </p>
+                        </div>
+                    `;
+                }
+
+                content.innerHTML = html;
+                modal.style.display = 'block';
+
+            } catch (error) {
+                console.error('Error viewing complaint:', error);
+                showFlash('Error loading complaint details', 'error');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Load complaints on page load
+        document.addEventListener('DOMContentLoaded', loadComplaints);
+    </script>
+</body>
+</html>

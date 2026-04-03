@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniCare - University Complaint Management System</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="static/images/unicare-logo.png" alt="UniCare Logo">
+                <div>
+                    <h1>UniCare</h1>
+                    <p class="tagline">Report, Resolve and Relax</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="nav-user">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html" class="btn btn-primary">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div id="flash-messages" class="flash-messages"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to UniCare</h1>
+        <p>Your Voice Matters - Report Issues, Track Progress, Get Results</p>
+        <div class="hero-buttons">
+            <a href="login.html" class="btn btn-primary">Student Login</a>
+            <a href="login.html" class="btn btn-secondary">Admin Login</a>
+            <a href="student-register.html" class="btn btn-outline">Register Now</a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <div class="container">
+        <div class="card">
+            <h2 class="text-center">How UniCare Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>1. Report</h3>
+                    <p>Submit your complaint with detailed information and supporting documents. Choose from various categories including Academic, Facilities, Security, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>2. Resolve</h3>
+                    <p>Our dedicated admin team reviews and processes your complaint promptly. Track the status in real-time from your dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-smile"></i>
+                    <h3>3. Relax</h3>
+                    <p>Get timely responses and solutions to your concerns. We ensure transparency and accountability throughout the process.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="card">
+            <h2 class="text-center">Why Choose UniCare?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure & Private</h3>
+                    <p>Your complaints are handled with utmost confidentiality. Secure authentication ensures only authorized access.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Access</h3>
+                    <p>Submit and track complaints anytime, anywhere. Our platform is available round the clock for your convenience.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor your complaint status in real-time. Get instant notifications when your complaint is updated or resolved.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Easy to Use</h3>
+                    <p>Intuitive interface designed for students and administrators. No technical knowledge required.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-history"></i>
+                    <h3>Complete History</h3>
+                    <p>Access your entire complaint history. View all previous complaints and their resolutions in one place.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Transparent Process</h3>
+                    <p>Full transparency from submission to resolution. Know exactly who is handling your complaint and when.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaint Categories -->
+        <div class="card">
+            <h2 class="text-center">Complaint Categories</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security</h3>
+                    <p>Campus safety concerns and security issues</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Lab Facilities</h3>
+                    <p>Laboratory equipment and infrastructure issues</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Teacher Related</h3>
+                    <p>Academic and teaching concerns</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Faculty Issues</h3>
+                    <p>Department and faculty-related matters</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Administration</h3>
+                    <p>Administrative procedures and services</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Transport</h3>
+                    <p>University transportation services</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="card text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2>Ready to Get Started?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Join thousands of students using UniCare to make their voices heard</p>
+            <div class="hero-buttons">
+                <a href="student-register.html" class="btn btn-secondary" style="background: white; color: #667eea;">Register as Student</a>
+                <a href="admin-register.html" class="btn btn-outline" style="border-color: white; color: white;">Register as Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 UniCare - University Complaint Management System</p>
+        <p>Developed by Zain | <a href="contact.html">Contact Us</a></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Report, Resolve and Relax</p>
+    </footer>
+
+    <script src="static/js/auth.js"></script>
+    <script>
+        // Check if user is already logged in and redirect
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getCurrentUser();
+            if (user) {
+                if (user.role === 'student') {
+                    // Optionally redirect to student dashboard
+                    // window.location.href = 'student-dashboard.html';
+                } else if (user.role === 'admin') {
+                    // Optionally redirect to admin dashboard
+                    // window.location.href = 'admin-dashboard.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - UniCare</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="static/images/unicare-logo.png" alt="UniCare Logo">
+                <div>
+                    <h1>UniCare</h1>
+                    <p class="tagline">Report, Resolve and Relax</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="nav-user">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html" class="btn btn-primary">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div id="flash-messages" class="flash-messages"></div>
+
+    <!-- Contact Content -->
+    <div class="container">
+        <div class="card">
+            <h2 class="text-center" style="margin-bottom: 2rem;">Contact Us</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <p class="text-center" style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 3rem;">
+                    Have questions or need assistance? We're here to help!
+                </p>
+
+                <!-- Contact Information Grid -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Us</h3>
+                        <p><a href="mailto: zainjutt78oi@gmail.com" style="color: var(--primary-color);">zainjutt78oi@gmail.com</a></p>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">We'll respond within 24 hours</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Call Us</h3>
+                        <p style="color: var(--primary-color); font-weight: 600;">+92 3264999932</p>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Mon-Fri: 9AM - 5PM</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>UniCare Office<br>Student Services Building<br>Room 205</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div style="margin-top: 3rem;">
+                    <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 1.5rem;">Quick Links</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <a href="student-register.html" style="display: block; background: var(--light-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; text-align: center; transition: transform 0.3s ease;">
+                            <i class="fas fa-user-plus" style="font-size: 2rem; color: var(--primary-color);"></i>
+                            <h4 style="margin-top: 1rem; color: var(--text-dark);">Register as Student</h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Create a student account</p>
+                        </a>
+
+                        <a href="admin-register.html" style="display: block; background: var(--light-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; text-align: center; transition: transform 0.3s ease;">
+                            <i class="fas fa-user-shield" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                            <h4 style="margin-top: 1rem; color: var(--text-dark);">Register as Admin</h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Create an admin account</p>
+                        </a>
+
+                        <a href="login.html" style="display: block; background: var(--light-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; text-align: center; transition: transform 0.3s ease;">
+                            <i class="fas fa-sign-in-alt" style="font-size: 2rem; color: var(--primary-color);"></i>
+                            <h4 style="margin-top: 1rem; color: var(--text-dark);">Login</h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Access your account</p>
+                        </a>
+
+                        <a href="about.html" style="display: block; background: var(--light-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; text-align: center; transition: transform 0.3s ease;">
+                            <i class="fas fa-info-circle" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                            <h4 style="margin-top: 1rem; color: var(--text-dark);">About UniCare</h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Learn more about us</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div style="margin-top: 3rem;">
+                    <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 1.5rem;">Frequently Asked Questions</h3>
+                    
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-question-circle" style="color: var(--primary-color);"></i>
+                            How do I submit a complaint?
+                        </h4>
+                        <p style="color: var(--text-dark); margin-left: 1.5rem;">
+                            Register or login as a student, navigate to your dashboard, and click "Submit New Complaint". Fill in the required details and submit.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-question-circle" style="color: var(--primary-color);"></i>
+                            How can I track my complaint status?
+                        </h4>
+                        <p style="color: var(--text-dark); margin-left: 1.5rem;">
+                            Login to your student dashboard where you can view all your complaints along with their current status (Pending, Resolved, or Rejected).
+                        </p>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-question-circle" style="color: var(--primary-color);"></i>
+                            What if I forget my password?
+                        </h4>
+                        <p style="color: var(--text-dark); margin-left: 1.5rem;">
+                            Click "Forgot Password" on the login page. You'll be asked to verify your identity using security questions before resetting your password.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-question-circle" style="color: var(--primary-color);"></i>
+                            How long does it take to resolve a complaint?
+                        </h4>
+                        <p style="color: var(--text-dark); margin-left: 1.5rem;">
+                            Resolution time varies depending on the complexity and category of your complaint. Our admin team works to resolve all complaints as quickly as possible. You'll receive updates on your dashboard.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--light-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 0.5rem;">
+                            <i class="fas fa-question-circle" style="color: var(--primary-color);"></i>
+                            Is my complaint confidential?
+                        </h4>
+                        <p style="color: var(--text-dark); margin-left: 1.5rem;">
+                            Yes! All complaints are treated with complete confidentiality. Only authorized administrators can view and manage complaints.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center" style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+                    <h3 style="color: white;">Still Have Questions?</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Feel free to reach out to us directly</p>
+                    <a href="mailto:zainjutt78oi@gmail.com" class="btn btn-secondary" style="background: white; color: #667eea;">
+                        <i class="fas fa-envelope"></i> Email Support
+                    </a>
+                </div>
+
+                <!-- Social Media (Optional) -->
+                <div class="text-center" style="margin-top: 2rem;">
+                    <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Connect With Us</h4>
+                    <div style="display: flex; gap: 1rem; justify-content: center; font-size: 2rem;">
+                        <a href="#" style="color: var(--primary-color);"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--primary-color);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--primary-color);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--primary-color);"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 UniCare - University Complaint Management System</p>
+        <p>Developed by Zain | <a href="contact.html">Contact Us</a></p>
+    </footer>
+
+    <script src="static/js/auth.js"></script>
+</body>
+</html>

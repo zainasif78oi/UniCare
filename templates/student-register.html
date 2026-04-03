@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - UniCare</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="static/images/unicare-logo.png" alt="UniCare Logo">
+                <div>
+                    <h1>UniCare</h1>
+                    <p class="tagline">Report, Resolve and Relax</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div id="flash-messages" class="flash-messages"></div>
+
+    <!-- Registration Section -->
+    <div class="container">
+        <div class="card" style="max-width: 600px; margin: 3rem auto;">
+            <h2 class="text-center"><i class="fas fa-user-graduate"></i> Student Registration</h2>
+            <p class="text-center" style="color: var(--text-light); margin-bottom: 2rem;">Join UniCare to submit and track your complaints</p>
+
+            <!-- Registration Form -->
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number *</label>
+                    <input type="text" id="rollNumber" required placeholder="e.g., STU2024001">
+                    <div class="form-error" id="rollError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" required placeholder="Enter your full name">
+                    <div class="form-error" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required placeholder="your.email@university.edu">
+                    <div class="form-error" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" required placeholder="At least 6 characters">
+                    <div class="form-error" id="passwordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" required placeholder="Re-enter your password">
+                    <div class="form-error" id="confirmPasswordError"></div>
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 2px solid var(--border-color);">
+
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Security Questions</h3>
+                <p style="color: var(--text-light); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    These questions will help you recover your password if you forget it
+                </p>
+
+                <div class="form-group">
+                    <label for="q1">Who is your favourite person? *</label>
+                    <input type="text" id="q1" required placeholder="e.g., Mother, Father, Friend">
+                    <div class="form-error" id="q1Error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="q2">What was the name of your first school? *</label>
+                    <input type="text" id="q2" required placeholder="e.g., ABC Primary School">
+                    <div class="form-error" id="q2Error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="q3">What is your date of birth? *</label>
+                    <input type="date" id="q3" required>
+                    <div class="form-error" id="q3Error"></div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center" style="margin-top: 2rem;">
+                <p>Already have an account? <a href="login.html" style="color: var(--primary-color); font-weight: 600;">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 UniCare - University Complaint Management System</p>
+        <p>Developed by Zain | <a href="contact.html">Contact Us</a></p>
+    </footer>
+
+    <script src="static/js/auth.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            
+            // Get form values
+            const rollNumber = document.getElementById('rollNumber').value.trim();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const q1 = document.getElementById('q1').value.trim();
+            const q2 = document.getElementById('q2').value.trim();
+            const q3 = document.getElementById('q3').value;
+            
+            // Validation
+            let hasError = false;
+            
+            if (!rollNumber) {
+                document.getElementById('rollError').textContent = 'Roll number is required';
+                hasError = true;
+            }
+            
+            if (!name) {
+                document.getElementById('nameError').textContent = 'Name is required';
+                hasError = true;
+            }
+            
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Email is required';
+                hasError = true;
+            } else if (!validateEmail(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                hasError = true;
+            }
+            
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                hasError = true;
+            } else if (!validatePassword(password)) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                hasError = true;
+            }
+            
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+                hasError = true;
+            }
+            
+            if (!q1) {
+                document.getElementById('q1Error').textContent = 'This field is required';
+                hasError = true;
+            }
+            
+            if (!q2) {
+                document.getElementById('q2Error').textContent = 'This field is required';
+                hasError = true;
+            }
+            
+            if (!q3) {
+                document.getElementById('q3Error').textContent = 'This field is required';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            try {
+                // Check if user already exists
+                const existingUser = await findUserByRollEmpId(rollNumber);
+                if (existingUser) {
+                    showFlash('This Roll Number is already registered. Please login.', 'error');
+                    return;
+                }
+                
+                // Create user
+                const userData = {
+                    id: rollNumber,
+                    name: name,
+                    email: email,
+                    password: hashPassword(password),
+                    role: 'student',
+                    security_q1: q1.toLowerCase(),
+                    security_q2: q2.toLowerCase(),
+                    security_q3: q3
+                };
+                
+                await createUser(userData);
+                
+                showFlash('Registration successful! Please login.', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                showFlash('Registration failed. Please try again.', 'error');
+            }
+        });
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getCurrentUser();
+            if (user) {
+                window.location.href = user.role === 'student' ? 'student-dashboard.html' : 'admin-dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

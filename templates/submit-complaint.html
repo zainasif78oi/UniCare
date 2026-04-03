@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - UniCare</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="static/images/unicare-logo.png" alt="UniCare Logo">
+                <div>
+                    <h1>UniCare</h1>
+                    <p class="tagline">Report, Resolve and Relax</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="nav-user">
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                    <li><a href="submit-complaint.html">Submit Complaint</a></li>
+                    <li><a href="#" onclick="logout()" class="btn btn-danger">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div id="flash-messages" class="flash-messages"></div>
+
+    <!-- Submit Complaint Form -->
+    <div class="container">
+        <div class="card" style="max-width: 800px; margin: 3rem auto;">
+            <h2><i class="fas fa-file-alt"></i> Submit New Complaint</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                Please provide detailed information about your complaint
+            </p>
+
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="category">Complaint Category *</label>
+                    <select id="category" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="Security">🛡️ Security</option>
+                        <option value="Lab">🧪 Lab Facilities</option>
+                        <option value="Teacher">👨‍🏫 Teacher Related</option>
+                        <option value="Faculty">🏛️ Faculty Issues</option>
+                        <option value="Admin">💼 Administration</option>
+                        <option value="Transport">🚌 Transport</option>
+                        <option value="Others">📋 Others</option>
+                    </select>
+                    <div class="form-error" id="categoryError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Complaint Title *</label>
+                    <input type="text" id="title" required placeholder="Brief summary of your complaint">
+                    <div class="form-error" id="titleError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Detailed Description *</label>
+                    <textarea id="description" required placeholder="Provide complete details about your complaint..." rows="6"></textarea>
+                    <div class="form-error" id="descriptionError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority Level *</label>
+                    <select id="priority" required>
+                        <option value="">-- Select Priority --</option>
+                        <option value="Low">🟢 Low - Non-urgent matter</option>
+                        <option value="Medium">🟡 Medium - Needs attention</option>
+                        <option value="High">🔴 High - Urgent issue</option>
+                    </select>
+                    <div class="form-error" id="priorityError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">
+                        Attach Supporting Document (Optional)
+                        <span style="color: var(--text-light); font-size: 0.875rem; font-weight: normal;">
+                            - Max 5MB, Images/PDFs only
+                        </span>
+                    </label>
+                    <input type="file" id="file" accept="image/*,.pdf">
+                    <div class="form-error" id="fileError"></div>
+                </div>
+
+                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-dark);">
+                        <i class="fas fa-info-circle" style="color: var(--primary-color);"></i>
+                        <strong>Note:</strong> All complaints are treated confidentially. You will be able to track the status and receive updates on your dashboard.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-paper-plane"></i> Submit Complaint
+                        </button>
+                        <a href="student-dashboard.html" class="btn btn-outline" style="flex: 1;">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 UniCare - University Complaint Management System</p>
+        <p>Developed by Zain | <a href="contact.html">Contact Us</a></p>
+    </footer>
+
+    <script src="static/js/auth.js"></script>
+    <script>
+        // Protect page - only students
+        if (!protectPage('student')) {
+            // Will redirect if not logged in or not a student
+        }
+
+        document.getElementById('complaintForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Get form values
+            const category = document.getElementById('category').value;
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const priority = document.getElementById('priority').value;
+            const fileInput = document.getElementById('file');
+            
+            // Validation
+            let hasError = false;
+            
+            if (!category) {
+                document.getElementById('categoryError').textContent = 'Please select a category';
+                hasError = true;
+            }
+            
+            if (!title) {
+                document.getElementById('titleError').textContent = 'Title is required';
+                hasError = true;
+            }
+            
+            if (!description) {
+                document.getElementById('descriptionError').textContent = 'Description is required';
+                hasError = true;
+            }
+            
+            if (!priority) {
+                document.getElementById('priorityError').textContent = 'Please select a priority';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+
+            // Handle file upload
+            let fileName = '';
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                
+                // Validate file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    document.getElementById('fileError').textContent = 'File size must be less than 5MB';
+                    return;
+                }
+                
+                fileName = file.name;
+            }
+
+            try {
+                // Create complaint data
+                const complaintData = {
+                    id: generateComplaintId(),
+                    user_id: currentUser.id,
+                    student_name: currentUser.name,
+                    category: category,
+                    title: title,
+                    description: description,
+                    priority: priority,
+                    status: 'Pending',
+                    admin_response: '',
+                    rejection_reason: '',
+                    file_name: fileName,
+                    date_created: new Date().toISOString()
+                };
+
+                await createComplaint(complaintData);
+
+                showFlash('Complaint submitted successfully! Tracking ID: ' + complaintData.id, 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'student-dashboard.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error submitting complaint:', error);
+                showFlash('Failed to submit complaint. Please try again.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
